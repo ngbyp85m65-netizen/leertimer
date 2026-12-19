@@ -323,11 +323,13 @@ function migrate(){if(cfg.locked&&!cfg.lockDay)cfg.lockDay=today();if(!cfg.count
   // v2: time on the clock is no longer saved automatically; take it back out of the history so it can be submitted
   if(!cfg.v2){const cd=cfg.counterDay,c=+cfg.counter||0;if(c>0&&days[cd]){days[cd]=Math.max(0,days[cd]-c);putDay(cd)}cfg.v2=1;putCfg()}}
 // at midnight: unsubmitted time is saved for the day it belongs to, the clock starts at 0
-function rollover(){const td=today();let ch=false;
-  if(cfg.counterDay!==td){const c=+cfg.counter||0;if(cfg.counterDay&&c>0){days[cfg.counterDay]=(days[cfg.counterDay]||0)+c;putDay(cfg.counterDay)}cfg.counter=0;cfg.counterDay=td;ch=true}
+// at midnight: if the clock shows more than the submitted time of that day, it is saved for that day; the clock then starts at 0
+function rollover(){const td=today();if(cfg.counterDay===td)return false;
+  let c=+cfg.counter||0;
   if(timer.running){const mid=new Date();mid.setHours(0,0,0,0);const m=mid.getTime();
-    if(timer.start<m){const s=split(timer.start,m);for(const k in s){days[k]=(days[k]||0)+s[k];putDay(k)}if(cfg.earn)cfg.studied+=(m-timer.start)/1000;timer.start=m;putTimer();ch=true}}
-  if(ch)putCfg();return ch}
+    if(timer.start<m){c+=(m-timer.start)/1000;if(cfg.earn)cfg.studied+=(m-timer.start)/1000;timer.start=m;putTimer()}}
+  if(cfg.counterDay&&c>(days[cfg.counterDay]||0)){days[cfg.counterDay]=c;putDay(cfg.counterDay)}
+  cfg.counter=0;cfg.counterDay=td;putCfg();return true}
 function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({days,timer,cfg}))}catch(e){}}
 function put(id,val){saveLocal();want[id]=JSON.parse(JSON.stringify(val));if(db)flush(id)}
 async function flush(id){if(busy[id])return;busy[id]=1;try{while(want[id]!==undefined){const v=want[id];delete want[id];await db.doc(base+'/'+id).set(v)}if(online)$('sync').textContent='Opgeslagen in je account'}catch(e){console.error(e);$('sync').textContent='Opslaan mislukt'}finally{busy[id]=0}}
@@ -443,10 +445,13 @@ $('tabM').addEventListener('click',()=>setView('m'));
 $('prev').addEventListener('click',()=>{off--;pick=-1;render()});
 $('next').addEventListener('click',()=>{if(off<0){off++;pick=-1;render()}});
 $('chart').addEventListener('click',e=>{const b=e.target.closest('.cols button');if(!b)return;const i=+b.dataset.i;pick=pick===i?-1:i;render()});
-const DLG={submit:['Weet je zeker dat je je tijd wilt indienen?','Deze tijd wordt opgeslagen bij vandaag en telt mee in je <b>totale tijd</b> en in de <b>grafieken</b>.','Na het indienen springt de klok terug naar <b>0</b> en kun je je instellingen weer aanpassen.','Ja, indienen'],
+const DLG={submit:['Weet je zeker dat je je tijd wilt indienen?','','Na het indienen springt de klok terug naar <b>0</b> en kun je je instellingen weer aanpassen.','Ja, indienen'],
   reset:['Weet je zeker dat je wilt resetten?','Deze tijd wordt <b>niet</b> bewaard en telt niet mee in je totale tijd of in de grafieken.','De klok springt terug naar <b>0</b> en je kunt je instellingen weer aanpassen.','Ja, resetten']};
 let dlgMode='submit';
-function openDlg(m){dlgMode=m;const d=DLG[m];$('dlgT').textContent=d[0];$('dlgA').innerHTML=d[1];$('dlgB').innerHTML=d[2];$('dlgOk').textContent=d[3];$('dlgOk').classList.toggle('danger',m==='reset');$('dlgTime').textContent=fmt(counterNow());$('dlg').hidden=false;$('dlgOk').focus()}
+function openDlg(m){dlgMode=m;const d=DLG[m];$('dlgT').textContent=d[0];
+  if(m==='submit'){const old=days[today()]||0,c=counterNow();
+    $('dlgA').innerHTML=old>=60?`Deze tijd <b>vervangt</b> je uren van vandaag. Er staat nu <b>${fmtH(old)}</b> voor vandaag: die waarde wordt <b>verwijderd</b>. Daarna staat er overal <b>${fmtH(c)}</b> voor vandaag, en je totale tijd wordt aangepast.`:`Deze tijd wordt je tijd voor vandaag. Hij telt mee in je <b>totale tijd</b> en in de <b>grafieken</b>. Dien je later opnieuw in, dan <b>vervangt</b> die nieuwe tijd deze.`}
+  else $('dlgA').innerHTML=d[1];$('dlgB').innerHTML=d[2];$('dlgOk').textContent=d[3];$('dlgOk').classList.toggle('danger',m==='reset');$('dlgTime').textContent=fmt(counterNow());$('dlg').hidden=false;$('dlgOk').focus()}
 $('submit').addEventListener('click',()=>{if(timer.running||counterNow()<1)return;openDlg('submit')});
 const closeDlg=()=>{$('dlg').hidden=true;$(dlgMode).focus()};
 $('dlgNo').addEventListener('click',closeDlg);
@@ -455,7 +460,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dlg').hidden)cl
 $('dlgOk').addEventListener('click',()=>{
   rollover();const td=today(),c=+cfg.counter||0;
   if(dlgMode==='reset'){if(!timer.running){cfg.counter=0;cfg.counterDay=td;cfg.locked=false;putCfg()}}
-  else if(!timer.running&&c>0){days[td]=(days[td]||0)+c;putDay(td);cfg.counter=0;cfg.counterDay=td;cfg.locked=false;putCfg()}
+  else if(!timer.running&&c>0){days[td]=c;putDay(td);cfg.counter=0;cfg.counterDay=td;cfg.locked=false;putCfg()}
   $('dlg').hidden=true;chartSig='';renderStatic();
 });
 $('reset').addEventListener('click',()=>{if(timer.running||!locked())return;openDlg('reset')});
