@@ -68,7 +68,8 @@ header{position:sticky;top:0;z-index:10}
 .cats #catSell[aria-pressed=true]{background:#c4162a;border-color:#c4162a}
 .cats #undo:disabled{opacity:.35;cursor:not-allowed}
 .pal{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 4px;scroll-snap-type:x proximity}
-.pal button{flex:none;scroll-snap-align:start;width:84px;display:grid;justify-items:center;gap:2px;padding:8px 4px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 13px/1.2 Inter,sans-serif;cursor:pointer}
+.pal button{flex:none;scroll-snap-align:start;width:104px;display:grid;grid-template-rows:44px 2.5em auto;justify-items:center;align-items:center;gap:4px;padding:8px 6px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 13px/1.25 Inter,sans-serif;text-align:center;cursor:pointer}
+.pal .nm{display:flex;align-items:center;justify-content:center;width:100%;overflow-wrap:break-word;hyphens:auto}
 .pal button[aria-pressed=true]{border-color:var(--band);background:light-dark(#eef1ff,#1b2150)}
 .pal .ic2{width:44px;height:44px;border-radius:8px;display:flex;align-items:flex-end;justify-content:center}
 .pal .ic2 svg{width:44px;height:44px}
@@ -405,7 +406,8 @@ const want={},busy={};
 try{const j=JSON.parse(localStorage.getItem(LS)||'{}');days=j.days||{};if(j.timer)timer=j.timer;if(j.cfg)cfg={...DEF,...j.cfg,apps:{...DEF.apps,...(j.cfg.apps||{})}}}catch(e){}
 let lastSent='';try{lastSent=localStorage.getItem(SENT)||'';$('auto').checked=localStorage.getItem(AUTO)!=='0'}catch(e){$('auto').checked=true}
 
-function migrate(){if(!cfg.world||typeof cfg.world!=='object'||!Object.keys(cfg.world).length)cfg.world={'0,0':'gras'};if(!cfg.objs||typeof cfg.objs!=='object')cfg.objs={};if(cfg.locked&&!cfg.lockDay)cfg.lockDay=today();if(!cfg.counterDay)cfg.counterDay=today();
+function migrate(){if(!cfg.world||typeof cfg.world!=='object'||!Object.keys(cfg.world).length)cfg.world={'0,0':'gras'};if(!cfg.objs||typeof cfg.objs!=='object')cfg.objs={};
+  if(!cfg.wp2){cfg.wp2=1;if(spentSec()>totalSec()){cfg.world={'0,0':'gras'};cfg.objs={};cfg.wReset=1}putCfg()}if(cfg.locked&&!cfg.lockDay)cfg.lockDay=today();if(!cfg.counterDay)cfg.counterDay=today();
   // v2: time on the clock is no longer saved automatically; take it back out of the history so it can be submitted
   if(!cfg.v2){const cd=cfg.counterDay,c=+cfg.counter||0;if(c>0&&days[cd]){days[cd]=Math.max(0,days[cd]-c);putDay(cd)}cfg.v2=1;putCfg()}}
 // at midnight: unsubmitted time is saved for the day it belongs to, the clock starts at 0
@@ -563,8 +565,8 @@ $('auto').addEventListener('change',()=>{try{localStorage.setItem(AUTO,$('auto')
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body&&$('vWorld').hidden){e.preventDefault();$('go').click()}});
 
 // ---- world
-// PRIJS = 1 eenheid in seconden. Nu 1 seconde om te testen; voor 1 uur: 3600
-const PRIJS=1;
+// PRIJS = 1 eenheid in seconden: 1 uur
+const PRIJS=3600;
 const LAND=['gras','zand','aarde','steen','sneeuw','bloei'];
 const S=(b)=>`<svg viewBox="0 0 100 100" aria-hidden="true">${b}</svg>`;
 const ITEMS=[
@@ -611,6 +613,7 @@ const IT=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
 const price=id=>(IT[id]?.p||1)*PRIJS;
 const fmtW=s=>Math.abs(s)<60?`${Math.floor(Math.abs(s))} sec`:fmtH(Math.abs(s));
 const fmtS=s=>(s<0?'−':'')+fmtW(s);
+const fmtP=s=>s%3600===0?`${s/3600}u`:fmtW(s);
 const totalSec=()=>Object.values(days).reduce((a,x)=>a+x,0);
 const spentSec=()=>Object.values(cfg.world).reduce((a,t)=>a+price(t),0)+Object.values(cfg.objs).reduce((a,t)=>a+price(t),0)-PRIJS;
 const saldo=()=>totalSec()-spentSec();
@@ -624,30 +627,30 @@ function commit(fn,msg){const snap=JSON.stringify({w:cfg.world,o:cfg.objs});cfg.
 function tapCell(k,water){
   const [x,y]=P(k),occ=occMap(),g=cfg.world[k],s=saldo();
   if(cat==='verkoop'){
-    if(occ[k]){const a=occ[k],t=cfg.objs[a];return commit(()=>{delete cfg.objs[a]},`${IT[t].n} verkocht · +${fmtW(price(t))}`)}
-    if(g){if(Object.keys(cfg.world).length<=1)return toast('Je laatste blokje kun je niet verkopen.');return commit(()=>{delete cfg.world[k]},`${IT[g].n} verkocht · +${fmtW(price(g))}`)}
+    if(occ[k]){const a=occ[k],t=cfg.objs[a];return commit(()=>{delete cfg.objs[a]},`${IT[t].n} verkocht · +${fmtP(price(t))}`)}
+    if(g){if(Object.keys(cfg.world).length<=1)return toast('Je laatste blokje kun je niet verkopen.');return commit(()=>{delete cfg.world[k]},`${IT[g].n} verkocht · +${fmtP(price(g))}`)}
     return;
   }
   const it=IT[tool];if(!it)return;
   if(it.cat==='grond'){
     if(water){const near=[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>cfg.world[K(x+a,y+b)]);if(!near)return toast('Bouw verder naast je eiland.');
-      if(s<price(tool))return toast(`Nog ${fmtW(price(tool)-s)} leren voor ${it.n.toLowerCase()}.`);newCell=k;return commit(()=>{cfg.world[k]=tool},`${it.n} gekocht · −${fmtW(price(tool))}`)}
+      if(s<price(tool))return toast(`Nog ${fmtW(price(tool)-s)} leren voor ${it.n.toLowerCase()}.`);newCell=k;return commit(()=>{cfg.world[k]=tool},`${it.n} gekocht · −${fmtP(price(tool))}`)}
     if(g===tool)return;
     if(occ[k]){const o=IT[cfg.objs[occ[k]]];if(o.on&&!o.on.includes(tool))return toast(`Eerst ${o.n.toLowerCase()} verkopen: die kan niet op ${it.n.toLowerCase()}.`)}
     const diff=price(tool)-price(g);if(diff>s)return toast(`Nog ${fmtW(diff-s)} leren voor ${it.n.toLowerCase()}.`);
-    newCell=k;return commit(()=>{cfg.world[k]=tool},`${IT[g].n} → ${it.n}${diff>0?' · −'+fmtW(diff):diff<0?' · +'+fmtW(-diff):''}`);
+    newCell=k;return commit(()=>{cfg.world[k]=tool},`${IT[g].n} → ${it.n}${diff>0?' · −'+fmtP(diff):diff<0?' · +'+fmtP(-diff):''}`);
   }
   if(water)return toast(`${it.n} moet op land staan.`);
   const why=canPlace(tool,x,y,occ);if(why)return toast(why);
   if(s<price(tool))return toast(`Nog ${fmtW(price(tool)-s)} leren voor ${it.n.toLowerCase()}.`);
-  commit(()=>{cfg.objs[k]=tool},`${it.n} geplaatst · −${fmtW(price(tool))}`);
+  commit(()=>{cfg.objs[k]=tool},`${it.n} geplaatst · −${fmtP(price(tool))}`);
 }
 function drawPal(){
   for(const b of $('cats').querySelectorAll('[data-cat]'))b.setAttribute('aria-pressed',b.dataset.cat===cat);
   $('undo').disabled=!undoStack.length;
   $('tools').classList.toggle('sell',cat==='verkoop');$('vWorld').classList.toggle('sell',cat==='verkoop');
   if(cat==='verkoop'){$('pal').innerHTML='<p>Tik op een blokje, plant, dier of berg om het te verkopen. Je krijgt de volle prijs terug.</p>';return}
-  $('pal').innerHTML=ITEMS.filter(i=>i.cat===cat).map(i=>`<button type="button" data-id="${i.id}" aria-pressed="${i.id===tool}"><span class="ic2 ${i.cat==='grond'?'g-'+i.id:''}">${i.s||''}</span>${i.n}<small>${fmtW(price(i.id))}</small></button>`).join('');
+  $('pal').innerHTML=ITEMS.filter(i=>i.cat===cat).map(i=>`<button type="button" data-id="${i.id}" aria-pressed="${i.id===tool}"><span class="ic2 ${i.cat==='grond'?'g-'+i.id:''}">${i.s||''}</span><span class="nm">${i.n}</span><small>${fmtP(price(i.id))}</small></button>`).join('');
 }
 function drawWorld(force){
   $('wValue').textContent=fmtW(totalSec());$('wSaldo').textContent=fmtS(saldo());
