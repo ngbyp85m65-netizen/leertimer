@@ -181,15 +181,15 @@ code{background:var(--line);padding:1px 6px;border-radius:5px;font-size:14px;ove
       <details>
         <summary>2. Automatisering voor TikTok (daarna Instagram, Snapchat en YouTube)</summary>
         <ol>
-          <li>Ga in Opdrachten terug naar het hoofdscherm en tik onderaan op <b>Automatisering</b> → <b>+</b> → scroll naar <b>App</b>.</li>
-          <li>Tik op <b>Kies</b> → kies <b>TikTok</b> → <b>Gereed</b>. Vink <b>Is geopend</b> aan en kies <b>Voer direct uit</b> → <b>Volgende</b> → <b>Nieuwe lege automatisering</b>.</li>
-          <li>Zoek <code>bestand</code> → <b>Haal bestand op</b> (uit map). Kies map <code>Shortcuts</code>, pad <code>leertimer.json</code>. Tik op <b>›</b> en zet “Fout indien niet gevonden” uit.</li>
-          <li>Zoek <code>woordenboek</code> → <b>Haal woordenboek op uit invoer</b>.</li>
-          <li>Zoek <code>woordenboek</code> → <b>Haal woordenboekwaarde op</b>. Tik op <b>Sleutel</b> en typ <code>tiktok</code>.</li>
-          <li>Zoek <code>datums</code> → <b>Haal datums op uit invoer</b>.</li>
-          <li>Zoek <code>als</code> → <b>Als</b>. Tik op <b>Voorwaarde</b> → <b>is vóór</b> → tik op <b>Datum</b> → kies <b>Huidige datum</b>.</li>
-          <li>Voeg <b>Toon melding</b> (“Eerst leren!”) en <b>Ga naar beginscherm</b> toe en sleep ze tussen <b>Als</b> en <b>Anders</b>.</li>
-          <li>Herhaal voor Instagram (<code>instagram</code>), Snapchat (<code>snapchat</code>) en YouTube (<code>youtube</code>).</li>
+          <li>Tab <b>Automatisering</b> → <b>+</b> → <b>App</b> → kies <b>TikTok</b> → <b>Is geopend</b> → <b>Voer direct uit</b> → nieuwe lege automatisering.</li>
+          <li><b>Haal bestand op uit map</b>: map <code>Shortcuts</code>, pad <code>leertimer.json</code>, “Fout indien niet gevonden” uit.</li>
+          <li><b>Haal woordenboek op uit</b> Bestand.</li>
+          <li><b>Haal woordenboekwaarde op</b>: Waarde voor <code>tiktok</code> in Woordenboek.</li>
+          <li><b>Als</b> Woordenboekwaarde <b>is</b> <code>1</code>, dan daarbinnen:</li>
+          <li>&nbsp;&nbsp;<b>Haal woordenboekwaarde op</b>: Waarde voor <code>vrij_tot</code> in <i>Woordenboek</i> (kies de variabele uit stap 3).</li>
+          <li>&nbsp;&nbsp;<b>Haal datums op uit</b> Woordenboekwaarde.</li>
+          <li>&nbsp;&nbsp;<b>Als</b> Datums <b>is vóór</b> <i>Huidige datum</i>, dan: <b>Toon melding</b> “Eerst leren!” en <b>Ga naar beginscherm</b>.</li>
+          <li>Herhaal alles voor Instagram (sleutel <code>instagram</code>), Snapchat (sleutel <code>snapchat</code>) en YouTube (sleutel <code>youtube</code>).</li>
         </ol>
       </details>
       <details>
@@ -243,8 +243,7 @@ const counterNow=()=>(+cfg.counter||0)+sessSec();
 const isFree=()=>cfg.earn&&!timer.running&&freeLeft()>0;
 function blockedNow(){const on=(timer.running&&cfg.blockStudy)||(cfg.earn&&!isFree());return APPS.filter(a=>cfg.apps[a.k]&&on)}
 
-// per app: date until which the app is free. 2100 = not blocked, 2000 = blocked now, otherwise blocked after that moment
-function status(){const st=timer.running&&cfg.blockStudy,o={};for(const a of APPS){const bl=cfg.apps[a.k]&&(st||cfg.earn);o[a.k]=!bl?'2100-01-01T00:00:00':iso(timer.running?0:cfg.freeUntil)}o.leren=timer.running?1:0;return JSON.stringify(o)}
+function status(){const st=timer.running&&cfg.blockStudy,o={};for(const a of APPS)o[a.k]=cfg.apps[a.k]&&(st||cfg.earn)?1:0;o.vrij_tot=iso(timer.running?0:cfg.freeUntil);o.leren=timer.running?1:0;return JSON.stringify(o)}
 const scUrl=()=>'shortcuts://run-shortcut?name=Leertimer&input=text&text='+encodeURIComponent(status());
 function markSent(){lastSent=status();try{localStorage.setItem(SENT,lastSent)}catch(e){}}
 function send(){if(!$('auto').checked)return;const a=$('send');a.href=scUrl();a.click()}
