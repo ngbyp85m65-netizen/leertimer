@@ -38,7 +38,8 @@ header h1{margin:0;font-size:20px;font-weight:800}
 button:focus-visible,a:focus-visible,input:focus-visible,.tog input:focus-visible+span{outline:3px solid var(--sun);outline-offset:3px}
 .chip{display:inline-flex;align-items:center;gap:8px;background:var(--band2);border-radius:999px;padding:8px 16px;font-size:15px}
 .chip:empty{display:none}
-.adj{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.adj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:min(100%,340px)}
+.adj .ghost{height:48px;min-height:0;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1;display:flex;align-items:center;justify-content:center}
 .ghost{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
 main .wrap{padding-block:34px}
 section.blk{padding-bottom:34px;margin-bottom:34px;border-bottom:1px solid var(--line)}
@@ -56,7 +57,7 @@ h2{font-size:clamp(26px,4vw,34px);line-height:1.1;margin:0 0 8px}
 .box{background:var(--bg);color:var(--ink);border-radius:20px;padding:22px;max-width:420px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .box h3{margin:0 0 10px}
 .box .big2{font:800 40px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums;margin:6px 0 12px}
-#reset.arm{background:#fff;color:#c4162a;border-color:#fff}
+.btn.danger{background:#c4162a}
 .ghost:disabled{opacity:.4;cursor:not-allowed}
 .app{display:grid;gap:6px;justify-items:start;text-align:start;padding:16px;min-height:96px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
 .app .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font:800 17px Archivo,sans-serif;color:#fff}
@@ -287,10 +288,10 @@ h3{font:800 20px/1.2 Archivo,Inter,sans-serif;margin:28px 0 12px}
 
 <div class="modal" id="dlg" hidden>
   <div class="box" role="dialog" aria-modal="true" aria-labelledby="dlgT">
-    <h3 id="dlgT">Weet je zeker dat je je tijd wilt indienen?</h3>
+    <h3 id="dlgT"></h3>
     <p class="big2" id="dlgTime">00:00:00</p>
-    <p>Deze tijd wordt opgeslagen bij vandaag en telt mee in je <b>totale tijd</b> en in de <b>grafieken</b>.</p>
-    <p>Na het indienen springt de klok terug naar <b>0</b> en kun je je instellingen weer aanpassen.</p>
+    <p id="dlgA"></p>
+    <p id="dlgB"></p>
     <div class="btns">
       <button type="button" class="btn" id="dlgOk">Ja, indienen</button>
       <button type="button" class="btn alt" id="dlgNo">Annuleren</button>
@@ -442,24 +443,22 @@ $('tabM').addEventListener('click',()=>setView('m'));
 $('prev').addEventListener('click',()=>{off--;pick=-1;render()});
 $('next').addEventListener('click',()=>{if(off<0){off++;pick=-1;render()}});
 $('chart').addEventListener('click',e=>{const b=e.target.closest('.cols button');if(!b)return;const i=+b.dataset.i;pick=pick===i?-1:i;render()});
-$('submit').addEventListener('click',()=>{if(timer.running||counterNow()<1)return;$('dlgTime').textContent=fmt(counterNow());$('dlg').hidden=false;$('dlgOk').focus()});
-const closeDlg=()=>{$('dlg').hidden=true;$('submit').focus()};
+const DLG={submit:['Weet je zeker dat je je tijd wilt indienen?','Deze tijd wordt opgeslagen bij vandaag en telt mee in je <b>totale tijd</b> en in de <b>grafieken</b>.','Na het indienen springt de klok terug naar <b>0</b> en kun je je instellingen weer aanpassen.','Ja, indienen'],
+  reset:['Weet je zeker dat je wilt resetten?','Deze tijd wordt <b>niet</b> bewaard en telt niet mee in je totale tijd of in de grafieken.','De klok springt terug naar <b>0</b> en je kunt je instellingen weer aanpassen.','Ja, resetten']};
+let dlgMode='submit';
+function openDlg(m){dlgMode=m;const d=DLG[m];$('dlgT').textContent=d[0];$('dlgA').innerHTML=d[1];$('dlgB').innerHTML=d[2];$('dlgOk').textContent=d[3];$('dlgOk').classList.toggle('danger',m==='reset');$('dlgTime').textContent=fmt(counterNow());$('dlg').hidden=false;$('dlgOk').focus()}
+$('submit').addEventListener('click',()=>{if(timer.running||counterNow()<1)return;openDlg('submit')});
+const closeDlg=()=>{$('dlg').hidden=true;$(dlgMode).focus()};
 $('dlgNo').addEventListener('click',closeDlg);
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))closeDlg()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dlg').hidden)closeDlg()});
 $('dlgOk').addEventListener('click',()=>{
   rollover();const td=today(),c=+cfg.counter||0;
-  if(!timer.running&&c>0){days[td]=(days[td]||0)+c;putDay(td);cfg.counter=0;cfg.counterDay=td;cfg.locked=false;putCfg()}
+  if(dlgMode==='reset'){if(!timer.running){cfg.counter=0;cfg.counterDay=td;cfg.locked=false;putCfg()}}
+  else if(!timer.running&&c>0){days[td]=(days[td]||0)+c;putDay(td);cfg.counter=0;cfg.counterDay=td;cfg.locked=false;putCfg()}
   $('dlg').hidden=true;chartSig='';renderStatic();
 });
-let armT=0;
-$('reset').addEventListener('click',()=>{
-  if(timer.running||!locked())return;
-  const b=$('reset');
-  if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='Zeker? Tijd wordt niet bewaard';clearTimeout(armT);armT=setTimeout(()=>{b.classList.remove('arm');b.textContent='Reset'},4000);return}
-  clearTimeout(armT);b.classList.remove('arm');b.textContent='Reset';
-  cfg.counter=0;cfg.counterDay=today();cfg.locked=false;putCfg();renderStatic();
-});
+$('reset').addEventListener('click',()=>{if(timer.running||!locked())return;openDlg('reset')});
 $('apps').addEventListener('click',e=>{const b=e.target.closest('.app');if(!b||locked())return;cfg.apps[b.dataset.k]=!cfg.apps[b.dataset.k];putCfg();renderStatic()});
 $('blockStudy').addEventListener('change',e=>{if(locked()){renderStatic();return}cfg.blockStudy=e.target.checked;putCfg();renderStatic()});
 $('earn').addEventListener('change',e=>{if(locked()){renderStatic();return}cfg.earn=e.target.checked;if(!cfg.earn)cfg.freeUntil=0;redeemSig='';putCfg();renderStatic()});
