@@ -38,28 +38,46 @@ header{position:sticky;top:0;z-index:10}
 .wstats b{font:800 clamp(30px,8vw,46px)/1.1 Archivo,sans-serif;font-variant-numeric:tabular-nums}
 .wstats small{font-size:13px;opacity:.75}
 .wstats div:last-child b{color:var(--sun)}
-.sea{background:#1f8fd6 repeating-linear-gradient(160deg,rgba(255,255,255,.07) 0 2px,transparent 2px 22px);padding:24px 12px;overflow:auto;display:flex;min-height:min(70vh,560px)}
-.map{display:grid;gap:3px;margin:auto}
-.map button{width:var(--c);height:var(--c);border:0;padding:0;border-radius:6px;background:transparent;cursor:default}
-.map .buy{cursor:pointer;border:2px dashed rgba(255,255,255,.55);background:rgba(255,255,255,.06)}
-.map .buy:hover,.map .buy.sel{background:rgba(255,255,255,.28);border-style:solid;border-color:#fff}
-.t{display:block}
-.t.gras,.map .gras{background:#58b947;background-image:radial-gradient(circle at 25% 30%,#7fd35f 0 9%,transparent 10%),radial-gradient(circle at 70% 65%,#7fd35f 0 8%,transparent 9%),radial-gradient(circle at 60% 20%,#3f9a33 0 6%,transparent 7%),radial-gradient(circle at 30% 75%,#3f9a33 0 6%,transparent 7%);box-shadow:inset 0 -5px 0 #3b8f2f,0 2px 0 rgba(0,0,0,.15)}
+.sea{background:#1f8fd6 repeating-linear-gradient(160deg,rgba(255,255,255,.07) 0 2px,transparent 2px 22px);padding:24px 12px;overflow:auto;display:flex;min-height:min(62vh,520px)}
+.map{display:grid;gap:3px;margin:auto;grid-auto-rows:var(--c)}
+.map button{width:var(--c);height:var(--c);border:0;padding:0;border-radius:6px;cursor:pointer}
+:where(.map button){background:transparent}
+.map .buy{border:2px dashed rgba(255,255,255,.55);background:rgba(255,255,255,.06)}
+.map .buy:hover{background:rgba(255,255,255,.28);border-style:solid;border-color:#fff}
+.map .ok{outline:2px solid rgba(255,255,255,.85);outline-offset:-2px}
+.map .ok:hover{filter:brightness(1.12)}
+.sell .map button[class*=g-]:hover{filter:brightness(.8) sepia(.6) hue-rotate(-40deg)}
+.ob{pointer-events:none;align-self:end;justify-self:center;width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;z-index:2}
+.ob svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 0 rgba(0,0,0,.18))}
+.g-gras{background:#58b947;background-image:radial-gradient(circle at 25% 30%,#7fd35f 0 9%,transparent 10%),radial-gradient(circle at 70% 65%,#7fd35f 0 8%,transparent 9%),radial-gradient(circle at 60% 20%,#3f9a33 0 6%,transparent 7%),radial-gradient(circle at 30% 75%,#3f9a33 0 6%,transparent 7%);box-shadow:inset 0 -5px 0 #3b8f2f,0 2px 0 rgba(0,0,0,.15)}
+.g-zand{background:#efd28b;background-image:radial-gradient(circle at 30% 35%,#e0b864 0 5%,transparent 6%),radial-gradient(circle at 72% 60%,#e0b864 0 5%,transparent 6%),radial-gradient(circle at 50% 80%,#fae5ad 0 6%,transparent 7%);box-shadow:inset 0 -5px 0 #d0a454,0 2px 0 rgba(0,0,0,.15)}
+.g-aarde{background:#97653b;background-image:radial-gradient(circle at 28% 30%,#7a4d28 0 7%,transparent 8%),radial-gradient(circle at 70% 70%,#7a4d28 0 6%,transparent 7%),radial-gradient(circle at 65% 25%,#b07d4e 0 5%,transparent 6%);box-shadow:inset 0 -5px 0 #6d4424,0 2px 0 rgba(0,0,0,.15)}
+.g-steen{background:#9aa3ab;background-image:radial-gradient(circle at 30% 35%,#80888f 0 10%,transparent 11%),radial-gradient(circle at 72% 68%,#b5bdc4 0 9%,transparent 10%);box-shadow:inset 0 -5px 0 #6f777e,0 2px 0 rgba(0,0,0,.15)}
+.g-sneeuw{background:#f4f8fc;background-image:radial-gradient(circle at 30% 30%,#dce9f4 0 8%,transparent 9%),radial-gradient(circle at 70% 70%,#dce9f4 0 7%,transparent 8%);box-shadow:inset 0 -5px 0 #bed2e3,0 2px 0 rgba(0,0,0,.15)}
+.g-vijver{background:#63c5f2;background-image:repeating-linear-gradient(160deg,rgba(255,255,255,.35) 0 2px,transparent 2px 9px);box-shadow:inset 0 4px 0 #3a9bd0,0 2px 0 rgba(0,0,0,.1)}
+.g-bloei{background:#6cc453;background-image:radial-gradient(circle at 25% 30%,#ff7aa8 0 7%,transparent 8%),radial-gradient(circle at 70% 60%,#ffd23f 0 7%,transparent 8%),radial-gradient(circle at 45% 78%,#fff 0 6%,transparent 7%),radial-gradient(circle at 78% 22%,#b48cff 0 6%,transparent 7%);box-shadow:inset 0 -5px 0 #3f9a33,0 2px 0 rgba(0,0,0,.15)}
 .map .new{animation:pop .35s ease-out}
 @keyframes pop{from{transform:scale(.4)}to{transform:scale(1)}}
-.wfoot{padding-block:18px 120px}
-.wfoot p{margin:0 0 10px;max-width:60ch}
-.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:14px}
-.legend span{display:flex;align-items:center;gap:8px}
-.legend .t{width:22px;height:22px;border-radius:5px}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -10px 30px rgba(0,0,0,.18);padding:16px 0 calc(16px + env(safe-area-inset-bottom))}
-.sheet[hidden]{display:none}
-.shrow{display:flex;gap:14px;align-items:center;margin-bottom:12px}
-.shrow .t{width:44px;height:44px;border-radius:8px;flex:none}
-.shrow b{display:block;font-size:17px}
-.shrow span{color:var(--mute);font-size:15px}
+.wfoot{padding-block:14px 230px}
+.wfoot p{margin:0;color:var(--mute);font-weight:600}
+.tools{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -10px 30px rgba(0,0,0,.14);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.tools[hidden]{display:none}
+.cats{display:flex;gap:6px;overflow-x:auto;padding:2px 16px 8px;scrollbar-width:none}
+.cats button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.cats button[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff}
+.cats #catSell[aria-pressed=true]{background:#c4162a;border-color:#c4162a}
+.cats #undo:disabled{opacity:.35;cursor:not-allowed}
+.pal{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 4px;scroll-snap-type:x proximity}
+.pal button{flex:none;scroll-snap-align:start;width:84px;display:grid;justify-items:center;gap:2px;padding:8px 4px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 13px/1.2 Inter,sans-serif;cursor:pointer}
+.pal button[aria-pressed=true]{border-color:var(--band);background:light-dark(#eef1ff,#1b2150)}
+.pal .ic2{width:44px;height:44px;border-radius:8px;display:flex;align-items:flex-end;justify-content:center}
+.pal .ic2 svg{width:44px;height:44px}
+.pal small{color:var(--mute);font-weight:400;font-size:12px}
+.pal p{margin:6px 0;color:var(--mute);font-size:15px;max-width:60ch}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(200px + env(safe-area-inset-bottom));z-index:16;background:#14161f;color:#fff;padding:10px 16px;border-radius:999px;font-size:15px;max-width:calc(100% - 32px);text-align:center;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
 @media(max-width:420px){header h1{font-size:17px}.views button{padding:0 10px}.views svg{display:none}}
-@media(prefers-reduced-motion:reduce){.map .new{animation:none}}
+@media(prefers-reduced-motion:reduce){.map .new{animation:none}.toast{transition:none}}
 .hero{background:var(--band);color:#fff;padding:12px 0 40px}
 .hero .wrap{display:grid;gap:16px;justify-items:center;text-align:center}
 .lbl{font-size:15px;opacity:.85;margin:0}
@@ -331,26 +349,26 @@ h3{font:800 20px/1.2 Archivo,Inter,sans-serif;margin:28px 0 12px}
     <div class="wrap">
       <div class="wstats">
         <div><span>Waarde</span><b id="wValue">0u</b><small>al je geleerde uren</small></div>
-        <div><span>Saldo</span><b id="wSaldo">0u</b><small>om blokjes te kopen</small></div>
+        <div><span>Saldo</span><b id="wSaldo">0u</b><small>om te bouwen</small></div>
       </div>
     </div>
   </section>
   <section class="sea" id="sea">
     <div class="map" id="map"></div>
   </section>
-  <div class="wrap wfoot">
-    <p id="wInfo"></p>
-    <div class="legend"><span><i class="t gras"></i>Gras · <span id="lgPrice">1u</span> per blokje</span></div>
-  </div>
-  <div class="sheet" id="sheet" hidden>
-    <div class="wrap">
-      <div class="shrow"><i class="t gras"></i><div><b>Grasblokje kopen</b><span id="shTxt"></span></div></div>
-      <div class="btns">
-        <button type="button" class="btn" id="shBuy">Kopen voor 1u</button>
-        <button type="button" class="btn alt" id="shNo">Annuleren</button>
-      </div>
+  <div class="wrap wfoot"><p id="wInfo"></p></div>
+  <div class="tools" id="tools" hidden>
+    <div class="cats" id="cats">
+      <button type="button" data-cat="grond" aria-pressed="true">Ondergrond</button>
+      <button type="button" data-cat="plant" aria-pressed="false">Planten</button>
+      <button type="button" data-cat="boom" aria-pressed="false">Bomen</button>
+      <button type="button" data-cat="berg" aria-pressed="false">Stenen &amp; bergen</button>
+      <button type="button" id="catSell" data-cat="verkoop" aria-pressed="false">Verkopen</button>
+      <button type="button" id="undo" disabled>&#8630; Ongedaan maken</button>
     </div>
+    <div class="pal" id="pal"></div>
   </div>
+  <div class="toast" id="toast" role="status"></div>
 </div>
 
 <div class="modal" id="dlg" hidden>
@@ -378,7 +396,7 @@ const iso=t=>{const d=new Date(t||946684800000);return `${key(d)}T${pad(d.getHou
 const WD=['zo','ma','di','wo','do','vr','za'];
 const APPS=[{k:'tiktok',n:'TikTok',c:'#111',l:'T'},{k:'instagram',n:'Instagram',c:'#d62976',l:'I'},{k:'snapchat',n:'Snapchat',c:'#e6c200',l:'S'},{k:'youtube',n:'YouTube',c:'#e62117',l:'Y'}];
 const LS='leertimer-v1',AUTO='leertimer-link',SENT='leertimer-sent';
-const DEF={apps:{tiktok:true,instagram:true,snapchat:true,youtube:false},world:null,counter:0,counterDay:'',locked:false,lockDay:'',blockStudy:true,earn:false,studyMin:120,freeMin:30,studied:0,used:0,freeUntil:0};
+const DEF={apps:{tiktok:true,instagram:true,snapchat:true,youtube:false},world:null,objs:null,counter:0,counterDay:'',locked:false,lockDay:'',blockStudy:true,earn:false,studyMin:120,freeMin:30,studied:0,used:0,freeUntil:0};
 
 let days={},timer={running:false,start:0},cfg=structuredClone(DEF),db=null,base='',online=false;
 const want={},busy={};
@@ -386,7 +404,7 @@ const want={},busy={};
 try{const j=JSON.parse(localStorage.getItem(LS)||'{}');days=j.days||{};if(j.timer)timer=j.timer;if(j.cfg)cfg={...DEF,...j.cfg,apps:{...DEF.apps,...(j.cfg.apps||{})}}}catch(e){}
 let lastSent='';try{lastSent=localStorage.getItem(SENT)||'';$('auto').checked=localStorage.getItem(AUTO)!=='0'}catch(e){$('auto').checked=true}
 
-function migrate(){if(!cfg.world||typeof cfg.world!=='object')cfg.world={'0,0':'gras'};if(cfg.locked&&!cfg.lockDay)cfg.lockDay=today();if(!cfg.counterDay)cfg.counterDay=today();
+function migrate(){if(!cfg.world||typeof cfg.world!=='object'||!Object.keys(cfg.world).length)cfg.world={'0,0':'gras'};if(!cfg.objs||typeof cfg.objs!=='object')cfg.objs={};if(cfg.locked&&!cfg.lockDay)cfg.lockDay=today();if(!cfg.counterDay)cfg.counterDay=today();
   // v2: time on the clock is no longer saved automatically; take it back out of the history so it can be submitted
   if(!cfg.v2){const cd=cfg.counterDay,c=+cfg.counter||0;if(c>0&&days[cd]){days[cd]=Math.max(0,days[cd]-c);putDay(cd)}cfg.v2=1;putCfg()}}
 // at midnight: unsubmitted time is saved for the day it belongs to, the clock starts at 0
@@ -544,43 +562,112 @@ $('auto').addEventListener('change',()=>{try{localStorage.setItem(AUTO,$('auto')
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body&&$('vWorld').hidden){e.preventDefault();$('go').click()}});
 
 // ---- world
-// PRIJS van een grasblokje in seconden. Nu 1 seconde om te testen; voor 1 uur: 3600
+// PRIJS = 1 eenheid in seconden. Nu 1 seconde om te testen; voor 1 uur: 3600
 const PRIJS=1;
-const COST={gras:PRIJS};
+const LAND=['gras','zand','aarde','steen','sneeuw','bloei'];
+const S=(b)=>`<svg viewBox="0 0 100 100" aria-hidden="true">${b}</svg>`;
+const ITEMS=[
+ // ondergrond (op water naast je eiland, of om een vakje te veranderen)
+ {id:'gras',n:'Gras',cat:'grond',p:1},
+ {id:'zand',n:'Zand',cat:'grond',p:1},
+ {id:'aarde',n:'Aarde',cat:'grond',p:1},
+ {id:'bloei',n:'Bloemenweide',cat:'grond',p:2},
+ {id:'steen',n:'Steen',cat:'grond',p:1},
+ {id:'sneeuw',n:'Sneeuw',cat:'grond',p:1},
+ {id:'vijver',n:'Vijver',cat:'grond',p:1},
+ // planten
+ {id:'bloemen',n:'Bloemen',cat:'plant',p:1,on:['gras','bloei','aarde'],s:S('<g stroke="#2f8a2a" stroke-width="4"><path d="M30 92V66M52 92V58M72 92V68"/></g><g fill="#ff5d8f"><circle cx="30" cy="60" r="9"/><circle cx="72" cy="62" r="9"/></g><circle cx="52" cy="52" r="10" fill="#ffd23f"/><g fill="#fff"><circle cx="30" cy="60" r="3.5"/><circle cx="72" cy="62" r="3.5"/></g><circle cx="52" cy="52" r="4" fill="#e08a00"/>')},
+ {id:'tulpen',n:'Tulpen',cat:'plant',p:1,on:['gras','bloei','aarde'],s:S('<g stroke="#2f8a2a" stroke-width="4"><path d="M28 94V64M50 94V56M72 94V64"/></g><g fill="#e8452c"><path d="M20 64q8-18 16 0z"/><path d="M64 64q8-18 16 0z"/></g><path d="M42 56q8-18 16 0z" fill="#ffd23f"/>')},
+ {id:'struik',n:'Struik',cat:'plant',p:1,on:['gras','aarde','bloei','sneeuw'],s:S('<g fill="#3d9a34"><circle cx="34" cy="72" r="20"/><circle cx="66" cy="72" r="20"/><circle cx="50" cy="58" r="22"/></g><g fill="#5cc24b"><circle cx="42" cy="56" r="8"/><circle cx="64" cy="66" r="6"/></g><g fill="#e8452c"><circle cx="36" cy="72" r="3"/><circle cx="58" cy="60" r="3"/><circle cx="70" cy="78" r="3"/></g>')},
+ {id:'paddenstoel',n:'Paddenstoel',cat:'plant',p:1,on:['gras','aarde','bloei'],s:S('<rect x="42" y="62" width="16" height="30" rx="6" fill="#f4ecdc"/><path d="M18 66q32-50 64 0z" fill="#e8452c"/><g fill="#fff"><circle cx="38" cy="54" r="5"/><circle cx="60" cy="50" r="4"/><circle cx="52" cy="62" r="3"/></g>')},
+ {id:'cactus',n:'Cactus',cat:'plant',p:1,on:['zand'],s:S('<g fill="#3f9a4a"><rect x="40" y="22" width="20" height="72" rx="10"/><path d="M40 62H28a8 8 0 0 1-8-8V40a6 6 0 0 1 12 0v12h8zM60 54h12V34a6 6 0 0 1 12 0v20a8 8 0 0 1-8 8H60z"/></g><g stroke="#2c7a36" stroke-width="2"><path d="M50 28v60"/></g><circle cx="50" cy="20" r="5" fill="#ff7aa8"/>')},
+ {id:'riet',n:'Riet',cat:'plant',p:1,on:['vijver','zand'],s:S('<g stroke="#5b8f2a" stroke-width="3.5"><path d="M30 96V40M50 96V30M70 96V44"/></g><g fill="#7a4d28"><rect x="26" y="36" width="8" height="20" rx="4"/><rect x="46" y="26" width="8" height="20" rx="4"/><rect x="66" y="40" width="8" height="20" rx="4"/></g>')},
+ {id:'lelie',n:'Waterlelie',cat:'plant',p:1,on:['vijver'],s:S('<ellipse cx="50" cy="74" rx="30" ry="14" fill="#3f9a33"/><path d="M50 74 80 70" stroke="#63c5f2" stroke-width="5"/><g fill="#ff9cc0"><ellipse cx="50" cy="62" rx="7" ry="12"/><ellipse cx="40" cy="66" rx="7" ry="10" transform="rotate(-35 40 66)"/><ellipse cx="60" cy="66" rx="7" ry="10" transform="rotate(35 60 66)"/></g><circle cx="50" cy="66" r="4" fill="#ffd23f"/>')},
+ // bomen
+ {id:'loofboom',n:'Loofboom',cat:'boom',p:2,on:['gras','aarde','bloei'],s:S('<rect x="44" y="60" width="12" height="36" rx="3" fill="#7a4d28"/><g fill="#3d9a34"><circle cx="50" cy="38" r="26"/><circle cx="30" cy="52" r="16"/><circle cx="70" cy="52" r="16"/></g><g fill="#5cc24b"><circle cx="42" cy="30" r="9"/><circle cx="62" cy="44" r="6"/></g>')},
+ {id:'den',n:'Dennenboom',cat:'boom',p:2,on:['gras','aarde','sneeuw','steen'],s:S('<rect x="45" y="78" width="10" height="18" fill="#7a4d28"/><g fill="#1f6b3a"><path d="M50 4 76 44H24z"/><path d="M50 24 82 66H18z"/><path d="M50 44 86 84H14z"/></g><g fill="#2f8a4f"><path d="M50 4 58 16 42 16z"/></g>')},
+ {id:'sneeuwden',n:'Besneeuwde den',cat:'boom',p:2,on:['sneeuw','steen'],s:S('<rect x="45" y="78" width="10" height="18" fill="#7a4d28"/><g fill="#1f6b3a"><path d="M50 4 76 44H24z"/><path d="M50 24 82 66H18z"/><path d="M50 44 86 84H14z"/></g><g fill="#fff"><path d="M50 4 62 22Q50 18 38 22z"/><path d="M30 44q10-6 20 0t20 0l6 0-4-6H28z"/><path d="M24 66q13-6 26 0t26 0l6 0-4-6H22z"/></g>')},
+ {id:'berk',n:'Berk',cat:'boom',p:2,on:['gras','bloei'],s:S('<rect x="45" y="50" width="10" height="46" rx="3" fill="#f4f1ea"/><g fill="#333"><rect x="45" y="60" width="6" height="3"/><rect x="49" y="74" width="6" height="3"/><rect x="45" y="86" width="5" height="3"/></g><ellipse cx="50" cy="36" rx="24" ry="30" fill="#8fd45a"/><g fill="#b4e67f"><circle cx="42" cy="26" r="7"/><circle cx="58" cy="40" r="5"/></g>')},
+ {id:'bloesem',n:'Bloesemboom',cat:'boom',p:3,on:['gras','bloei'],s:S('<rect x="44" y="60" width="12" height="36" rx="3" fill="#6b4226"/><g fill="#ffb3cf"><circle cx="50" cy="36" r="26"/><circle cx="30" cy="52" r="16"/><circle cx="70" cy="52" r="16"/></g><g fill="#fff"><circle cx="40" cy="28" r="4"/><circle cx="60" cy="38" r="4"/><circle cx="34" cy="52" r="3"/><circle cx="66" cy="54" r="3"/></g>')},
+ {id:'appel',n:'Appelboom',cat:'boom',p:3,on:['gras','aarde','bloei'],s:S('<rect x="44" y="60" width="12" height="36" rx="3" fill="#7a4d28"/><g fill="#3d9a34"><circle cx="50" cy="38" r="26"/><circle cx="30" cy="52" r="16"/><circle cx="70" cy="52" r="16"/></g><g fill="#e8452c"><circle cx="40" cy="34" r="5"/><circle cx="60" cy="30" r="5"/><circle cx="32" cy="54" r="4.5"/><circle cx="66" cy="54" r="4.5"/><circle cx="52" cy="48" r="5"/></g>')},
+ {id:'palm',n:'Palmboom',cat:'boom',p:2,on:['zand'],s:S('<path d="M52 96c-2-24 2-44 10-62" stroke="#a0703f" stroke-width="9" fill="none" stroke-linecap="round"/><g fill="#2f9a3c"><path d="M62 32Q40 16 18 30q22-4 44 6z"/><path d="M62 32Q84 14 96 32q-18-6-34 2z"/><path d="M62 32Q50 44 38 62q4-20 24-30z"/><path d="M62 32q16 6 26 26-14-14-26-24z"/></g><g fill="#7a4d28"><circle cx="58" cy="38" r="4"/><circle cx="66" cy="38" r="4"/></g>')},
+ // stenen & bergen
+ {id:'kei',n:'Kei',cat:'berg',p:1,on:['gras','zand','aarde','steen','sneeuw','bloei'],s:S('<path d="M16 90q-4-26 18-38 16-10 34-2 22 8 18 40z" fill="#8a929a"/><path d="M30 58q14-10 30-4" stroke="#b5bdc4" stroke-width="5" fill="none" stroke-linecap="round"/>')},
+ {id:'heuvel',n:'Heuvel',cat:'berg',p:3,w:2,h:1,on:['gras','aarde','bloei'],s:'<svg viewBox="0 0 200 100" aria-hidden="true"><path d="M4 98Q60 10 110 40t86 58z" fill="#4aa83d"/><path d="M40 60Q70 30 100 38" stroke="#6fcf55" stroke-width="7" fill="none" stroke-linecap="round"/></svg>'},
+ {id:'berg',n:'Berg',cat:'berg',p:6,w:2,h:2,on:LAND,s:'<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M6 196 96 30l94 166z" fill="#7d858d"/><path d="M96 30l94 166H110z" fill="#646c74"/><path d="M96 30 124 82l-14-6-14 12-12-12-14 8z" fill="#fff"/></svg>'},
+ {id:'sneeuwberg',n:'Sneeuwberg',cat:'berg',p:8,w:2,h:2,on:LAND,s:'<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M4 196 100 14l96 182z" fill="#8f98a1"/><path d="M100 14l96 182H112z" fill="#737b84"/><path d="M100 14l46 88-20-10-16 14-12-14-18 12-18-8-12 8z" fill="#fff"/></svg>'},
+ {id:'grote',n:'Grote berg',cat:'berg',p:15,w:3,h:3,on:LAND,s:'<svg viewBox="0 0 300 300" aria-hidden="true"><path d="M4 296 90 120l60 70 52-170 94 276z" fill="#7d858d"/><path d="M202 20l94 276H190z" fill="#5f676f"/><path d="M90 120l60 70-30 106H4z" fill="#8e969e"/><path d="M202 20l34 100-20-12-18 16-14-16-16 10z" fill="#fff"/><path d="M90 120l20 40-12-6-10 10-8-10-10 6z" fill="#fff"/></svg>'},
+ {id:'vulkaan',n:'Vulkaan',cat:'berg',p:12,w:2,h:2,on:['steen','aarde','zand'],s:'<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M4 196 74 50h52l70 146z" fill="#5a4a44"/><path d="M126 50l70 146h-80z" fill="#45382f"/><path d="M74 50h52l-10 18H84z" fill="#e8452c"/><path d="M96 66q-8 40 4 70 6-30 0-70zM112 64q10 30 2 56" stroke="#ff8a3d" stroke-width="8" fill="none" stroke-linecap="round"/><g fill="#bbb" opacity=".8"><circle cx="96" cy="34" r="12"/><circle cx="112" cy="20" r="9"/><circle cx="104" cy="6" r="6"/></g></svg>'}
+];
+const IT=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
+const price=id=>(IT[id]?.p||1)*PRIJS;
 const fmtW=s=>Math.abs(s)<60?`${Math.floor(Math.abs(s))} sec`:fmtH(Math.abs(s));
-const prijsTxt=()=>fmtW(PRIJS);
-const totalSec=()=>Object.values(days).reduce((a,x)=>a+x,0);
-const spentSec=()=>Object.entries(cfg.world||{}).filter(([k])=>k!=='0,0').reduce((a,[,t])=>a+(COST[t]||PRIJS),0);
-const saldo=()=>totalSec()-spentSec();
 const fmtS=s=>(s<0?'−':'')+fmtW(s);
-let selCell=null,newCell=null,worldSig='';
+const totalSec=()=>Object.values(days).reduce((a,x)=>a+x,0);
+const spentSec=()=>Object.values(cfg.world).reduce((a,t)=>a+price(t),0)+Object.values(cfg.objs).reduce((a,t)=>a+price(t),0)-PRIJS;
+const saldo=()=>totalSec()-spentSec();
+const K=(x,y)=>x+','+y, P=k=>k.split(',').map(Number);
+const size=id=>[IT[id]?.w||1,IT[id]?.h||1];
+function occMap(){const o={};for(const [k,t] of Object.entries(cfg.objs)){const [x,y]=P(k),[w,h]=size(t);for(let a=0;a<w;a++)for(let b=0;b<h;b++)o[K(x+a,y+b)]=k}return o}
+let cat='grond',tool='gras',undoStack=[],newCell=null,worldSig='',toastT=0;
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('show'),2200)}
+function canPlace(id,x,y,occ){const it=IT[id],[w,h]=size(id);for(let a=0;a<w;a++)for(let b=0;b<h;b++){const k=K(x+a,y+b),g=cfg.world[k];if(!g)return 'Dat moet helemaal op land staan.';if(occ[k])return 'Daar staat al iets.';if(it.on&&!it.on.includes(g))return `${it.n} kan niet op ${IT[g].n.toLowerCase()}.`}return ''}
+function commit(fn,msg){const snap=JSON.stringify({w:cfg.world,o:cfg.objs});cfg.world={...cfg.world};cfg.objs={...cfg.objs};fn();undoStack.push(snap);if(undoStack.length>30)undoStack.shift();putCfg();toast(msg);drawWorld(true)}
+function tapCell(k,water){
+  const [x,y]=P(k),occ=occMap(),g=cfg.world[k],s=saldo();
+  if(cat==='verkoop'){
+    if(occ[k]){const a=occ[k],t=cfg.objs[a];return commit(()=>{delete cfg.objs[a]},`${IT[t].n} verkocht · +${fmtW(price(t))}`)}
+    if(g){if(Object.keys(cfg.world).length<=1)return toast('Je laatste blokje kun je niet verkopen.');return commit(()=>{delete cfg.world[k]},`${IT[g].n} verkocht · +${fmtW(price(g))}`)}
+    return;
+  }
+  const it=IT[tool];if(!it)return;
+  if(it.cat==='grond'){
+    if(water){const near=[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>cfg.world[K(x+a,y+b)]);if(!near)return toast('Bouw verder naast je eiland.');
+      if(s<price(tool))return toast(`Nog ${fmtW(price(tool)-s)} leren voor ${it.n.toLowerCase()}.`);newCell=k;return commit(()=>{cfg.world[k]=tool},`${it.n} gekocht · −${fmtW(price(tool))}`)}
+    if(g===tool)return;
+    if(occ[k]){const o=IT[cfg.objs[occ[k]]];if(o.on&&!o.on.includes(tool))return toast(`Eerst ${o.n.toLowerCase()} verkopen: die kan niet op ${it.n.toLowerCase()}.`)}
+    const diff=price(tool)-price(g);if(diff>s)return toast(`Nog ${fmtW(diff-s)} leren voor ${it.n.toLowerCase()}.`);
+    newCell=k;return commit(()=>{cfg.world[k]=tool},`${IT[g].n} → ${it.n}${diff>0?' · −'+fmtW(diff):diff<0?' · +'+fmtW(-diff):''}`);
+  }
+  if(water)return toast(`${it.n} moet op land staan.`);
+  const why=canPlace(tool,x,y,occ);if(why)return toast(why);
+  if(s<price(tool))return toast(`Nog ${fmtW(price(tool)-s)} leren voor ${it.n.toLowerCase()}.`);
+  commit(()=>{cfg.objs[k]=tool},`${it.n} geplaatst · −${fmtW(price(tool))}`);
+}
+function drawPal(){
+  for(const b of $('cats').querySelectorAll('[data-cat]'))b.setAttribute('aria-pressed',b.dataset.cat===cat);
+  $('undo').disabled=!undoStack.length;
+  $('tools').classList.toggle('sell',cat==='verkoop');$('vWorld').classList.toggle('sell',cat==='verkoop');
+  if(cat==='verkoop'){$('pal').innerHTML='<p>Tik op een blokje, plant of berg om het te verkopen. Je krijgt de volle prijs terug.</p>';return}
+  $('pal').innerHTML=ITEMS.filter(i=>i.cat===cat).map(i=>`<button type="button" data-id="${i.id}" aria-pressed="${i.id===tool}"><span class="ic2 ${i.cat==='grond'?'g-'+i.id:''}">${i.s||''}</span>${i.n}<small>${fmtW(price(i.id))}</small></button>`).join('');
+}
 function drawWorld(force){
-  const w=cfg.world||{},keys=Object.keys(w),pts=keys.map(k=>k.split(',').map(Number));
   $('wValue').textContent=fmtW(totalSec());$('wSaldo').textContent=fmtS(saldo());
-  const sig=keys.sort().join(';')+'|'+selCell+'|'+innerWidth;
+  const w=cfg.world,sig=JSON.stringify([w,cfg.objs,tool,cat,innerWidth]);
   if(sig===worldSig&&!force)return;worldSig=sig;
+  const pts=Object.keys(w).map(P);
   let x0=Math.min(...pts.map(p=>p[0]))-1,x1=Math.max(...pts.map(p=>p[0]))+1,y0=Math.min(...pts.map(p=>p[1]))-1,y1=Math.max(...pts.map(p=>p[1]))+1;
   while(x1-x0+1<7){x0--;if(x1-x0+1<7)x1++}while(y1-y0+1<7){y0--;if(y1-y0+1<7)y1++}
-  const cols=x1-x0+1,avail=Math.min($('sea').clientWidth-24,900);
-  const c=Math.max(30,Math.min(56,Math.floor((avail-(cols-1)*3)/cols)));
+  const cols=x1-x0+1,avail=Math.min($('sea').clientWidth-24,900),c=Math.max(30,Math.min(56,Math.floor((avail-(cols-1)*3)/cols)));
   const m=$('map');m.style.setProperty('--c',c+'px');m.style.gridTemplateColumns=`repeat(${cols},var(--c))`;
-  const near=(x,y)=>[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>w[(x+a)+','+(y+b)]);
+  const occ=occMap(),it=IT[tool],ground=cat==='grond',obj=cat!=='grond'&&cat!=='verkoop';
+  const near=(x,y)=>[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>w[K(x+a,y+b)]);
   let h='';
-  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const k=x+','+y;
-    if(w[k])h+=`<button type="button" class="${w[k]}${k===newCell?' new':''}" tabindex="-1" aria-label="Grasblokje"></button>`;
-    else if(near(x,y))h+=`<button type="button" class="buy${k===selCell?' sel':''}" data-k="${k}" aria-label="Grasblokje kopen"></button>`;
-    else h+='<button type="button" tabindex="-1" aria-hidden="true"></button>'}
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const k=K(x,y),g=w[k],pos=`grid-area:${y-y0+1}/${x-x0+1}`;
+    if(g){const ok=obj&&it&&!canPlace(tool,x,y,occ);h+=`<button type="button" class="g-${g}${ok?' ok':''}${k===newCell?' new':''}" data-k="${k}" style="${pos}" aria-label="${IT[g].n}${occ[k]?' met '+IT[cfg.objs[occ[k]]].n.toLowerCase():''}"></button>`}
+    else if(ground&&near(x,y))h+=`<button type="button" class="buy" data-k="${k}" data-w="1" style="${pos}" aria-label="${it.n} kopen"></button>`;
+    else h+=`<button type="button" data-k="${k}" data-w="1" style="${pos}" tabindex="-1" aria-hidden="true"></button>`}
+  for(const [k,t] of Object.entries(cfg.objs)){const [x,y]=P(k),[ow,oh]=size(t);h+=`<div class="ob" style="grid-area:${y-y0+1}/${x-x0+1}/span ${oh}/span ${ow}">${IT[t].s}</div>`}
   m.innerHTML=h;newCell=null;
-  $('lgPrice').textContent=prijsTxt();
-  const n=keys.length;
-  $('wInfo').textContent=`Je eiland heeft ${n} ${n===1?'blokje':'blokjes'}. Tik op een gestippeld vakje naast je eiland om er een grasblokje te kopen.`;
+  const n=Object.keys(w).length,o=Object.keys(cfg.objs).length;
+  $('wInfo').textContent=`${n} ${n===1?'blokje':'blokjes'} · ${o} ${o===1?'plant of berg':'planten en bergen'}`;
+  drawPal();
 }
-function openSheet(k){selCell=k;const after=saldo()-PRIJS;$('shBuy').textContent='Kopen voor '+prijsTxt();$('shTxt').textContent=after>=0?`Kost ${prijsTxt()} · saldo daarna ${fmtS(after)}`:`Kost ${prijsTxt()} · je saldo is ${fmtS(saldo())}, nog even verder leren!`;$('shBuy').disabled=after<0;$('sheet').hidden=false;drawWorld()}
-function closeSheet(){selCell=null;$('sheet').hidden=true;drawWorld()}
-$('map').addEventListener('click',e=>{const b=e.target.closest('.buy');if(b)openSheet(b.dataset.k)});
-$('shNo').addEventListener('click',closeSheet);
-$('shBuy').addEventListener('click',()=>{if(!selCell||saldo()<PRIJS||cfg.world[selCell])return closeSheet();cfg.world={...cfg.world,[selCell]:'gras'};newCell=selCell;putCfg();closeSheet()});
-function setPage(v){const wld=v==='wereld';$('vTimer').hidden=wld;$('vWorld').hidden=!wld;$('navTimer').setAttribute('aria-pressed',!wld);$('navWorld').setAttribute('aria-pressed',wld);if(!wld)closeSheet();else drawWorld(true);try{localStorage.setItem('leertimer-page',v)}catch(e){}scrollTo(0,0)}
+$('map').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)tapCell(b.dataset.k,!!b.dataset.w)});
+$('cats').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;cat=b.dataset.cat;if(cat!=='verkoop'){const f=ITEMS.find(i=>i.cat===cat);if(IT[tool]?.cat!==cat)tool=f.id}drawWorld(true)});
+$('pal').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;tool=b.dataset.id;drawWorld(true)});
+$('undo').addEventListener('click',()=>{const s=undoStack.pop();if(!s)return;const d=JSON.parse(s);cfg.world=d.w;cfg.objs=d.o;putCfg();toast('Ongedaan gemaakt');drawWorld(true)});
+function setPage(v){const wld=v==='wereld';$('vTimer').hidden=wld;$('vWorld').hidden=!wld;$('tools').hidden=!wld;$('navTimer').setAttribute('aria-pressed',!wld);$('navWorld').setAttribute('aria-pressed',wld);if(wld)drawWorld(true);try{localStorage.setItem('leertimer-page',v)}catch(e){}scrollTo(0,0)}
 $('navTimer').addEventListener('click',()=>setPage('timer'));
 $('navWorld').addEventListener('click',()=>setPage('wereld'));
 addEventListener('resize',()=>{if(!$('vWorld').hidden)drawWorld()});
