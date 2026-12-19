@@ -96,6 +96,15 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 ol{padding-left:1.3em}li{margin-bottom:6px}
 code{background:var(--line);padding:1px 6px;border-radius:5px;font-size:14px;overflow-wrap:anywhere}
 .note{color:var(--mute);font-size:14px;max-width:68ch}
+h3{font:800 20px/1.2 Archivo,Inter,sans-serif;margin:28px 0 12px}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.plan div{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:14px;padding:14px}
+.plan b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--band);color:#fff;font:800 17px Archivo,sans-serif}
+.plan strong{display:block}
+.step{border-left:4px solid var(--band);padding-left:16px;margin:28px 0}
+.step h3{margin-top:0}
+.flow{background:var(--card);border-radius:14px;padding:14px 14px 14px 2.2em;font-size:15px}
+.flow ul{margin:4px 0;padding-left:1.2em;color:var(--band)}
 #sendmsg{font-size:15px;color:var(--mute)}
 @media(max-width:560px){.app{grid-template-columns:auto 1fr auto;align-items:center;min-height:64px}.stats{grid-template-columns:1fr 1fr}.stats div:last-child{grid-column:span 2}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -113,8 +122,6 @@ code{background:var(--line);padding:1px 6px;border-radius:5px;font-size:14px;ove
     <button id="go" type="button">Start met leren</button>
     <span class="chip" id="chip"></span>
     <div class="adj">
-      <button class="ghost" id="minus" type="button">− 5 min</button>
-      <button class="ghost" id="plus" type="button">+ 5 min</button>
       <button class="ghost" id="reset" type="button">Reset</button>
     </div>
   </div>
@@ -159,48 +166,113 @@ code{background:var(--line);padding:1px 6px;border-radius:5px;font-size:14px;ove
 
     <section>
       <h2>Koppeling met Opdrachten</h2>
-      <p class="sub">Een webpagina mag andere apps niet zelf blokkeren. Daarom stuurt deze pagina je keuzes naar de app <b>Opdrachten</b> op je iPhone. Die stuurt je terug naar je beginscherm als je een geblokkeerde app opent.</p>
+      <p class="sub">Een webpagina mag andere apps niet zelf blokkeren. Daarom stuurt deze app je keuzes naar de app <b>Opdrachten</b> op je iPhone. Die stuurt je terug naar je beginscherm als je een geblokkeerde app opent.</p>
       <label class="tog"><input type="checkbox" id="auto"><span></span>Automatisch doorsturen bij start, stop en vrije tijd</label>
       <div class="btns" style="margin:12px 0">
         <a class="btn" id="send" href="#">Stuur naar Opdrachten</a>
-        <button class="btn alt" id="copy" type="button">Kopieer status</button>
       </div>
       <p id="sendmsg"></p>
+      <p class="note">Na het doorsturen opent Opdrachten even. Tik daarna linksboven op <b>◀ Leertimer</b> om terug te gaan.</p>
+
+      <h3>Wat je eenmalig instelt</h3>
+      <div class="plan">
+        <div><b>1</b><span><strong>Bestanden</strong>De map <code>Shortcuts</code> in iCloud Drive</span></div>
+        <div><b>2</b><span><strong>Opdrachten</strong>De opdracht <code>Leertimer</code></span></div>
+        <div><b>3</b><span><strong>Opdrachten</strong>Eén automatisering per app</span></div>
+      </div>
+
+      <div class="step">
+        <h3>1 · In Bestanden: de map Shortcuts</h3>
+        <p>Hier komt het bestand <code>leertimer.json</code> te staan. Dat bestand maakt de opdracht zelf; jij maakt alleen zeker dat de map bestaat.</p>
+        <ol>
+          <li>Open de app <b>Bestanden</b> en tik onderaan op <b>Blader</b>.</li>
+          <li>Tik op <b>iCloud Drive</b>.</li>
+          <li>Zie je een map <b>Shortcuts</b>? Dan is deze stap klaar.</li>
+          <li>Zie je die niet: tik rechtsboven op <b>•••</b> → <b>Nieuwe map</b> → typ <code>Shortcuts</code> → <b>Gereed</b>.</li>
+        </ol>
+      </div>
+
+      <div class="step">
+        <h3>2 · In Opdrachten: de opdracht “Leertimer”</h3>
+        <p>Deze opdracht ontvangt je keuzes uit deze app en bewaart ze in <code>leertimer.json</code>.</p>
+        <ol>
+          <li>Open <b>Opdrachten</b>, tik onderaan op <b>Opdrachten</b> en dan rechtsboven op <b>+</b>.</li>
+          <li>Tik bovenaan op <b>Nieuwe opdracht</b> → <b>Wijzig naam</b> → typ precies <code>Leertimer</code>.</li>
+          <li>Tik onderaan op <b>Zoek</b>, typ <code>naam</code> en kies <b>Stel naam in</b>.</li>
+          <li>Tik in die actie op het blauwe <b>Bestand</b> → kies <b>Opdrachtinvoer</b>. Tik op het blauwe <b>Naam</b> → typ <code>leertimer.json</code>.</li>
+          <li>Bovenaan verschijnt een blok <b>Ontvang … uit …</b>. Tik op het tweede blauwe woord en zet <b>Deelpaneel</b> aan. Bij <b>Als er geen invoer is</b> mag <b>Haal klembord op</b> staan.</li>
+          <li>Tik op <b>Zoek</b>, typ <code>bewaar</code> en kies <b>Bewaar bestand</b> (blauw icoon). Er moet staan: <i>Bewaar <b>Naam van onderdeel gewijzigd</b></i>.</li>
+          <li>Tik op het pijltje <b>⌄</b> in die actie. Zet <b>Vraag om bewaarlocatie</b> <b>uit</b> en <b>Overschrijf als bestand bestaat</b> <b>aan</b>.</li>
+          <li>Tik op de map die verschijnt → <b>iCloud Drive</b> → <b>Shortcuts</b> → <b>Open</b>.</li>
+          <li>Tik linksboven op <b>&lt;</b> om te bewaren.</li>
+          <li>Test: tik hierboven op <b>Stuur naar Opdrachten</b>. In <b>Bestanden → iCloud Drive → Shortcuts</b> staat nu <code>leertimer.json</code>.</li>
+        </ol>
+      </div>
+
+      <div class="step">
+        <h3>3 · In Opdrachten: een automatisering per app</h3>
+        <p>Deze gaat vanzelf af als je de app opent, leest <code>leertimer.json</code> en stuurt je terug naar je beginscherm als de app geblokkeerd is. Maak er één voor TikTok, en daarna net zo voor Instagram, Snapchat en YouTube.</p>
+        <p><b>a. De automatisering aanmaken</b></p>
+        <ol>
+          <li>Open <b>Opdrachten</b> en tik onderaan op <b>Automatisering</b> → rechtsboven <b>+</b>.</li>
+          <li>Scroll naar <b>App</b> en tik erop. Tik op <b>Kies</b> → <b>TikTok</b> → <b>Gereed</b>.</li>
+          <li>Vink <b>Is geopend</b> aan en kies <b>Voer direct uit</b>.</li>
+          <li>Je ziet nu bovenaan: <i>Wanneer <b>TikTok</b> wordt <b>Geopend</b></i>. Zet <b>Automatisering</b> aan en <b>Meld</b> uit.</li>
+        </ol>
+        <p><b>b. De acties toevoegen</b> — telkens via <b>Zoek</b> onderaan</p>
+        <ol>
+          <li><code>bestand</code> → <b>Haal bestand op</b>. Kies map <b>iCloud Drive → Shortcuts</b>, typ als naam <code>leertimer.json</code>, tik op <b>⌄</b> en zet <b>Fout indien niet gevonden</b> uit.</li>
+          <li><code>woordenboek</code> → <b>Haal woordenboek op uit</b> <i>Bestand</i>.</li>
+          <li><code>woordenboek</code> → <b>Haal woordenboekwaarde op</b>. Tik op <b>Sleutel</b> → typ <code>tiktok</code>.</li>
+          <li><code>als</code> → <b>Als</b>. Tik op <b>Woordenboekwaarde</b> → <b>Type</b> → <b>Getal</b>. Tik op de voorwaarde → <b>is niet</b> → typ <code>1</code>.</li>
+          <li><code>stop</code> → <b>Stop deze opdracht</b>. Houd hem ingedrukt en sleep hem <b>tussen Als en Anders</b>.</li>
+          <li><code>woordenboek</code> → <b>Haal woordenboekwaarde op</b> (onder <i>Einde als</i>). Sleutel: <code>vrij_tot</code>. Tik op wat na <i>in</i> staat → <b>Selecteer variabele</b> → tik op <b>Woordenboek</b> uit stap 2.</li>
+          <li><code>datums</code> → <b>Haal datums op uit</b> <i>Woordenboekwaarde</i>.</li>
+          <li><code>als</code> → <b>Als</b>. Voorwaarde: <b>is na</b> → kies <b>Huidige datum</b>.</li>
+          <li><code>stop</code> → <b>Stop deze opdracht</b>, en sleep hem <b>tussen dit tweede Als en Anders</b>.</li>
+          <li><code>melding</code> → <b>Toon melding</b>. Typ als tekst <code>Eerst leren!</code></li>
+          <li><code>beginscherm</code> → <b>Ga naar beginscherm</b>. Tik linksboven op <b>&lt;</b> om te bewaren.</li>
+        </ol>
+        <p><b>Zo ziet het er van boven naar onder uit:</b></p>
+        <ol class="flow">
+          <li>Wanneer TikTok wordt geopend</li>
+          <li>Haal bestand op (Shortcuts / leertimer.json)</li>
+          <li>Haal woordenboek op uit Bestand</li>
+          <li>Haal Waarde op voor <b>tiktok</b> in Woordenboek</li>
+          <li>Als Woordenboekwaarde <b>is niet 1</b><ul><li>Stop deze opdracht</li></ul></li>
+          <li>Anders · Einde als</li>
+          <li>Haal Waarde op voor <b>vrij_tot</b> in Woordenboek</li>
+          <li>Haal datums op uit Woordenboekwaarde</li>
+          <li>Als Datums <b>is na</b> Huidige datum<ul><li>Stop deze opdracht</li></ul></li>
+          <li>Anders · Einde als</li>
+          <li>Toon melding “Eerst leren!”</li>
+          <li>Ga naar beginscherm</li>
+        </ol>
+        <p><b>c. Voor de andere apps</b>: herhaal a en b, en typ bij stap 3 de sleutel <code>instagram</code>, <code>snapchat</code> of <code>youtube</code>.</p>
+      </div>
 
       <details>
-        <summary>1. Opdracht “Leertimer” maken (eenmalig)</summary>
+        <summary>Testen</summary>
         <ol>
-          <li>Open <b>Opdrachten</b> → <b>+</b> → noem de opdracht precies <code>Leertimer</code>.</li>
-          <li>Het zoekveld onderaan is voor acties. Zoek <code>naam</code> en kies <b>Stel naam in</b>. Tik op <b>Bestand</b> → kies <b>Opdrachtinvoer</b>. Tik op <b>Naam</b> → typ <code>leertimer.json</code>.</li>
-          <li>Bovenaan staat nu “Ontvang … invoer van <b>Nergens</b>”: tik op Nergens en zet <b>Deelpaneel</b> aan. Zet <b>Als er geen invoer is</b> op <b>Haal klembord op</b>.</li>
-          <li>Zoek <code>bestand</code> en kies <b>Sla bestand op</b> (heet soms <b>Bewaar bestand</b>, blauw map-icoon). Als bestand moet <b>Hernoemd item</b> staan.</li>
-          <li>Tik op <b>›</b> naast die actie: zet “Vraag waar op te slaan” uit, kies map <code>Shortcuts</code> en zet <b>Overschrijf indien bestand bestaat</b> aan. Tik op <b>Gereed</b>.</li>
-          <li>Tik hierboven één keer op <b>Stuur naar Opdrachten</b> om te testen.</li>
+          <li>Zet TikTok hierboven op <b>Wordt geblokkeerd</b> (vergrendeld? Stop de timer en tik twee keer op <b>Reset</b>).</li>
+          <li>Tik op <b>Start met leren</b> en laat Opdrachten de keuzes ontvangen.</li>
+          <li>Open TikTok: je komt terug op je beginscherm met “Eerst leren!”.</li>
+          <li>Tik op <b>Stop met leren</b>: TikTok werkt weer, tenzij de verdienmodus aanstaat.</li>
         </ol>
       </details>
       <details>
-        <summary>2. Automatisering voor TikTok (daarna Instagram, Snapchat en YouTube)</summary>
-        <ol>
-          <li>Tab <b>Automatisering</b> → <b>+</b> → <b>App</b> → kies <b>TikTok</b> → <b>Is geopend</b> → <b>Voer direct uit</b> → nieuwe lege automatisering.</li>
-          <li><b>Haal bestand op uit map</b>: map <code>Shortcuts</code>, pad <code>leertimer.json</code>, “Fout indien niet gevonden” uit.</li>
-          <li><b>Haal woordenboek op uit</b> Bestand.</li>
-          <li><b>Haal woordenboekwaarde op</b>: Waarde voor <code>tiktok</code> in Woordenboek.</li>
-          <li><b>Als</b> Woordenboekwaarde <b>is</b> <code>1</code>, dan daarbinnen:</li>
-          <li>&nbsp;&nbsp;<b>Haal woordenboekwaarde op</b>: Waarde voor <code>vrij_tot</code> in <i>Woordenboek</i> (kies de variabele uit stap 3).</li>
-          <li>&nbsp;&nbsp;<b>Haal datums op uit</b> Woordenboekwaarde.</li>
-          <li>&nbsp;&nbsp;<b>Als</b> Datums <b>is vóór</b> <i>Huidige datum</i>, dan: <b>Toon melding</b> “Eerst leren!” en <b>Ga naar beginscherm</b>.</li>
-          <li>Herhaal alles voor Instagram (sleutel <code>instagram</code>), Snapchat (sleutel <code>snapchat</code>) en YouTube (sleutel <code>youtube</code>).</li>
-        </ol>
+        <summary>Blokkade helemaal uitzetten</summary>
+        <p>Open <b>Opdrachten</b> → <b>Automatisering</b> → tik op de automatisering van de app → zet <b>Automatisering</b> uit.</p>
       </details>
       <details>
         <summary>App op je beginscherm zetten</summary>
         <ol>
-          <li><b>iPhone:</b> open deze pagina in <b>Safari</b> → tik op de knop <b>•••</b> (rechtsonder) → <b>Deel</b> → scroll naar beneden → <b>Zet op beginscherm</b> → <b>Voeg toe</b>.</li>
+          <li><b>iPhone:</b> open deze pagina in <b>Safari</b> → tik op <b>•••</b> (rechtsonder) → <b>Deel</b> → scroll naar beneden → <b>Zet op beginscherm</b> → <b>Voeg toe</b>.</li>
           <li><b>Android:</b> open de pagina in <b>Chrome</b> → menu <b>⋮</b> → <b>App installeren</b> of <b>Toevoegen aan startscherm</b>.</li>
           <li>Je tijden en keuzes worden alleen op dit toestel bewaard. Gebruik dus steeds het icoon op je beginscherm.</li>
         </ol>
       </details>
-      <p class="note">Lukt het doorsturen niet? Tik dan op <b>Kopieer status</b> en start daarna de opdracht Leertimer zelf, bijvoorbeeld via een knop op je beginscherm. Het blijft een zachte blokkade: je kunt de automatisering zelf uitzetten.</p>
+      <p class="note">Het blijft een zachte blokkade: je kunt de automatisering zelf uitzetten.</p>
     </section>
   </div>
 </main>
@@ -315,9 +387,6 @@ $('go').addEventListener('click',()=>{
   }
   renderStatic();send();
 });
-function adjust(d){const k=key(new Date());const run=(live()[k]||0)-(days[k]||0);const before=days[k]||0;days[k]=Math.max(-run,before+d);const dd=days[k]-before;if(cfg.earn)cfg.studied=Math.max(0,cfg.studied+dd);cfg.counter=Math.max(0,(+cfg.counter||0)+dd);putCfg();putDay(k);render()}
-$('plus').addEventListener('click',()=>adjust(300));
-$('minus').addEventListener('click',()=>adjust(-300));
 let armT=0;
 $('reset').addEventListener('click',()=>{
   if(timer.running||!locked())return;
@@ -335,7 +404,6 @@ $('redeem').addEventListener('click',e=>{const b=e.target.closest('button');if(!
   else{const bl=balance(),x=b.dataset.m==='all'?bl:Math.min(bl,+b.dataset.m*60);if(x<60)return;cfg.used+=x;cfg.freeUntil=Date.now()+x*1000}
   redeemSig='';putCfg();render();send()});
 $('send').addEventListener('click',()=>{$('send').href=scUrl();markSent();setTimeout(render,50)});
-$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(status());markSent();$('sendmsg').textContent='Gekopieerd. Start nu de opdracht Leertimer.'}catch(e){$('sendmsg').textContent='Kopiëren lukte niet in deze weergave.'}});
 $('auto').addEventListener('change',()=>{try{localStorage.setItem(AUTO,$('auto').checked?'1':'0')}catch(e){}});
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();$('go').click()}});
 
