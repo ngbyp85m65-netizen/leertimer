@@ -412,7 +412,14 @@ setInterval(render,1000);
 
 // ---- offline app
 $('sync').textContent='Op dit toestel bewaard';
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
+  const had=!!navigator.serviceWorker.controller;let again=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!again){again=true;location.reload()}});
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
+    reg.update().catch(()=>{});
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{})});
+  }).catch(()=>{});
+}
 }
 </script>
 </body>
