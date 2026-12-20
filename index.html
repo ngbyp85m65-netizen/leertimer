@@ -394,7 +394,8 @@ const key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const fmt=s=>{s=Math.max(0,Math.floor(s));return `${pad(Math.floor(s/3600))}:${pad(Math.floor(s%3600/60))}:${pad(s%60)}`};
 const fmtH=s=>{const m=Math.floor(Math.max(0,s)/60),h=Math.floor(m/60);return h?`${h}u ${pad(m%60)}m`:`${m} min`};
 const clock=t=>{const d=new Date(t);return `${pad(d.getHours())}:${pad(d.getMinutes())}`};
-const iso=t=>{const d=new Date(t||946684800000);return `${key(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`};
+// date for Opdrachten: "2026-12-20 15:30" (a space, no T, so 'Haal datums op' recognises it)
+const iso=t=>{const d=new Date(t||946684800000);return `${key(d)} ${pad(d.getHours())}:${pad(d.getMinutes())}`};
 const WD=['zo','ma','di','wo','do','vr','za'];
 const APPS=[{k:'tiktok',n:'TikTok',c:'#111',l:'T'},{k:'instagram',n:'Instagram',c:'#d62976',l:'I'},{k:'snapchat',n:'Snapchat',c:'#e6c200',l:'S'},{k:'youtube',n:'YouTube',c:'#e62117',l:'Y'}];
 const LS='leertimer-v1',AUTO='leertimer-link',SENT='leertimer-sent';
